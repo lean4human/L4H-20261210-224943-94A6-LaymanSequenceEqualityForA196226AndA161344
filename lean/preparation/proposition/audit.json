@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded, and one is included as an index and also as a candidate value.",
+      "clause": "positive-domain",
+      "conclusion": "Every positive natural number is tested for the full membership equivalence.",
+      "definitions": "A positive integer is encoded as a natural number with a strict positivity guard.",
+      "dependencies": "The domain uses the Mathlib natural numbers and the usual strict order.",
+      "hypotheses": "The outer guard is positivity. Parity belongs to each membership condition within the guard.",
+      "nonvacuity": "Positive candidates include four and eight. Doubles of primes above three provide infinitely many shared members.",
+      "quantifiers": "The index starts at one, and the range formulation quantifies over every positive candidate value.",
+      "scope_and_credit": "The positive domain follows from the sequence definitions in the original entry and its linked comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd positive inputs fail the exact-half test. Positivity supplies the usual finite divisor set and a positive modulus.",
+      "clause": "a196226-membership",
+      "conclusion": "The left conjunction gives precisely A196226 membership under the positive input guard.",
+      "definitions": "Mathlib sigma at exponent one sums the divisors. Natural remainder returns the least nonnegative residue for a positive modulus.",
+      "dependencies": "This definition uses Mathlib arithmetic functions and natural remainder, division and divisibility.",
+      "hypotheses": "The integral residue forces evenness when the half is exact. Explicit divisibility by two makes natural-number division exact here.",
+      "nonvacuity": "Mathar lists 690 as a member. The fixed example computes divisor sum 1728 and residue 348 at that input.",
+      "quantifiers": "The residue condition is tested at each positive input. The sum ranges over all positive divisors of that input.",
+      "scope_and_credit": "The OEIS entry name and Maple program state the residue condition. The later membership example is credited to R. J. Mathar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square-root boundary includes equality, as at four. The positivity guard excludes zero.",
+      "clause": "a161344-membership",
+      "conclusion": "Two is eligible and at least every eligible divisor. This characterizes the largest positive divisor within the stated bound.",
+      "definitions": "Two qualifies when it divides the input and its square is at most the input. The maximum also bounds every eligible divisor.",
+      "dependencies": "Squaring nonnegative numbers preserves order, so Lean compares the divisor square directly to the input.",
+      "hypotheses": "Each eligible divisor is positive, divides the input, and has square at most the input.",
+      "nonvacuity": "Four and six qualify. For twice a prime greater than three, the prime exceeds the square root and two is the largest eligible divisor.",
+      "quantifiers": "For each test integer, the bound on eligible divisors applies to every natural number satisfying the three divisor guards.",
+      "scope_and_credit": "The A161344 link description in the first Comments paragraph of A196226 states this maximum definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four qualifies at the square-root boundary, and the strict cutoff removes both four and six.",
+      "clause": "a161344-tail",
+      "conclusion": "The retained set is precisely the range after deleting the first two entries of A161344.",
+      "definitions": "Four and six qualify. Evenness and the minimum of four make them the only eligible values at most six.",
+      "dependencies": "The deletion is equivalent to the strict cutoff because the sequence enumerates the values in increasing order.",
+      "hypotheses": "The cutoff is strictly greater than six and is conjoined with A161344 membership inside the outer positive guard.",
+      "nonvacuity": "Ten belongs to the tail. Doubles of all primes greater than three supply infinitely many tail members.",
+      "quantifiers": "The cutoff applies to every positive candidate on the A161344 side of the equivalence.",
+      "scope_and_credit": "The OEIS comparison expressly omits two terms of A161344. The manuscript derives those two values from the linked definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first A196226 term is compared with the third A161344 term. Six is excluded from the tail, while every positive value is still covered by the outer quantifier.",
+      "clause": "universal-equivalence",
+      "conclusion": "The biconditional retains both containments. Equal ranges have the same increasing enumeration, giving equality at every shifted index.",
+      "definitions": "The two predicates describe the ranges of A196226 and the A161344 tail, both enumerated in strictly increasing order.",
+      "dependencies": "The correspondence uses only the two definitions and increasing enumeration. The Lean statement imports Mathlib.",
+      "hypotheses": "The outer hypothesis is positivity. Exact halving is part of the left membership and the strict tail cutoff belongs to the right membership.",
+      "nonvacuity": "Both ranges contain twice each prime greater than three, so both increasing enumerations exist for every positive index.",
+      "quantifiers": "The index equality is asserted for every integer index from one onward. The range formulation quantifies every positive input.",
+      "scope_and_credit": "John W. Layman is the attributed proposer of the A161344 comparison. The A073582 comparison has a separate definition and shift.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "03e9b0759264b156033e67789c0e299f9a10b6bc90bf6c3db29bd5e2395edb4e",
+  "repository": "lean4human/L4H-20261210-224943-94A6-LaymanSequenceEqualityForA196226AndA161344",
+  "reviewer_operation": "site-review-85aFxu3SNMMzts_JRsIRqXcCN82YrJVEXiwftk_cqE8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first Comments paragraph in the fixed A196226 source compares A196226 with A161344 after deletion of the first two terms of A161344. The entry name and Maple formula give the residue rule with exact halving. The A161344 link gives the largest-divisor definition. The frozen manuscript retains the positive domain, both definitions, the precise two-term deletion and equality at every index. Lean uses parity to enforce exact halving, represents the maximum by eligibility and an upper bound, and states both membership implications for every positive input. The same paragraph has a separate A073582 comparison, and the later divisor-power congruences have separate conclusions.",
+  "source_digest": "cfca170c13b5f2da07ea86a3db771c73c84b7fafd26337b3dd3ac7367fff679d",
+  "target_id": "proposition"
+}

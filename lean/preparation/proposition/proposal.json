@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a_n)_{n\\ge 1}$ be OEIS A196226, the increasing sequence of positive integers $m$",
+      "id": "positive-domain",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least nonnegative remainder of $\\sigma_1(m)$ modulo $m$ equals $3+m/2$. Here $\\sigma_1(m)=\\sum_{d\\mid m,\\ d>0}d$ is the sum of the positive divisors of $m$, and the half $m/2$ is exact.",
+      "id": "a196226-membership",
+      "lean_fragment": "2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the increasing sequence of positive integers $m$ whose largest positive divisor at most $\\sqrt m$ is $2$.",
+      "id": "a161344-membership",
+      "lean_fragment": "2 ∣ m ∧ 4 ≤ m ∧\n        ∀ d : ℕ, 0 < d → d ∣ m → d ^ 2 ≤ m → d ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first two terms of A161344 are $4$ and $6$. Indeed, a member has $2\\mid m$ and $4\\le m$, and for each of $4$ and $6$ no divisor greater than $2$ can be at most its square root.",
+      "id": "a161344-tail",
+      "lean_fragment": "6 < m ∧ 2 ∣ m ∧ 4 ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Layman conjectured that deleting the first two terms of A161344 gives A196226. Is it true that $a_n=b_{n+2}$ for every integer $n\\ge 1$?",
+      "id": "universal-equivalence",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m →\n    ((2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2) ↔\n      (6 < m ∧ 2 ∣ m ∧ 4 ≤ m ∧\n        ∀ d : ℕ, 0 < d → d ∣ m → d ^ 2 ≤ m → d ≤ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2178be81747deecd3cc7b55369f092cd56e76d2a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses equality after deleting the first two terms of the second sequence as a membership equivalence for every positive integer. It makes the exact half, the cutoff after six and the inclusive square-root bound explicit.",
+      "credit": "The comparison is attributed to John W. Layman, the author of OEIS A196226, whose entry is dated 2011. In his separately signed comment dated August 24, 2023, R. J. Mathar listed 690 as a term of A196226.",
+      "motivation": "The question compares two divisor conditions on positive integers. One uses the remainder of the sum of all positive divisors, and the other uses the largest positive divisor up to the square root.",
+      "statement": "Let $(a_n)_{n\\ge 1}$ be OEIS A196226, the increasing sequence of positive integers $m$ for which the least nonnegative remainder of $\\sigma_1(m)$ modulo $m$ equals $3+m/2$. Here $\\sigma_1(m)=\\sum_{d\\mid m,\\ d>0}d$ is the sum of the positive divisors of $m$, and the half $m/2$ is exact.\n\nLet $(b_n)_{n\\ge 1}$ be OEIS A161344, the increasing sequence of positive integers $m$ whose largest positive divisor at most $\\sqrt m$ is $2$.\n\nLayman conjectured that deleting the first two terms of A161344 gives A196226. Is it true that $a_n=b_{n+2}$ for every integer $n\\ge 1$?",
+      "title": "Layman's sequence equality conjecture for OEIS A196226 and A161344"
+    },
+    "zh": {
+      "contribution": "形式化将第二列删去前两项后的逐项相等写成对每个正整数的成员资格等价。定义明确要求除以二所得的精确值、严格大于六的下界，以及包含等号的平方根上界。",
+      "credit": "数列比较归于 OEIS A196226 的条目作者约翰·W·莱曼，条目作者栏日期为 2011 年。R. J. Mathar 在 2023 年 8 月 24 日署名的评论中列出 690 为 A196226 的一项。",
+      "motivation": "这个猜想比较正整数的两种因数条件。一种考察所有正因数之和除以该整数的余数，另一种考察不超过该整数平方根的最大正因数。",
+      "statement": "设 $(a_n)_{n\\ge 1}$ 为 OEIS A196226，它按递增顺序列出所有使 $\\sigma_1(m)$ 除以 $m$ 的最小非负余数等于 $3+m/2$ 的正整数 $m$。这里 $\\sigma_1(m)=\\sum_{d\\mid m,\\ d>0}d$ 是 $m$ 的所有正因数之和，$m/2$ 取精确值。\n\n设 $(b_n)_{n\\ge 1}$ 为 OEIS A161344，它按递增顺序列出所有具有下述性质的正整数 $m$。在不超过 $\\sqrt m$ 的正因数中，最大的是 $2$。\n\n莱曼猜想，从 A161344 删去前两项便得到 A196226。对每个整数 $n\\ge 1$，是否都有 $a_n=b_{n+2}$？",
+      "title": "莱曼关于 OEIS A196226 与 A161344 的数列相等猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224943-94A6-LaymanSequenceEqualityForA196226AndA161344",
+  "review_scope": {
+    "boundary_cases": "The square-root bound is inclusive. The only A161344 members at most six are four and six, and the strict cutoff excludes them both.",
+    "correspondence": {
+      "conclusion": "The original conjecture is equality at every index with a shift of two on A161344. The biconditional keeps both membership implications.",
+      "correspondence": "An integral residue forces evenness for the exact half. The square-root clause makes two eligible and bounds every eligible divisor by two. Equality of the increasing enumerations is equivalent to equality of their ranges.",
+      "definitions": "A196226 uses the least nonnegative residue of the positive-divisor sum and the exact half. A161344 uses the largest positive divisor at most the square root.",
+      "hypotheses": "Both enumerations are increasing and indexed from one. The formalization tests every positive natural number and applies the cutoff to A161344 membership.",
+      "reviewer": "site-review-85aFxu3SNMMzts_JRsIRqXcCN82YrJVEXiwftk_cqE8",
+      "scope": "The review covers the separate A161344 comparison in the first Comments paragraph, including its linked divisor definition and the precise deletion of two terms.",
+      "source_statement": "The first Comments paragraph of OEIS A196226 says that the sequence appears identical to A161344 after the first two terms of the latter are omitted."
+    },
+    "dependencies": "The proposition imports Mathlib for the arithmetic function and natural-number operations. The source correspondence uses the two definitions and increasing enumeration.",
+    "domains": "The indices and candidate inputs are positive integers. The maximum condition checks each positive natural divisor satisfying the square-root bound.",
+    "nonvacuity": "For any prime greater than three, twice the prime belongs to both ranges. The divisor sum gives residue three plus the prime, and the largest divisor at most the square root is two.",
+    "preparer": "site-publication-2178be81747deecd3cc7b55369f092cd56e76d2a",
+    "reviewer": "site-review-85aFxu3SNMMzts_JRsIRqXcCN82YrJVEXiwftk_cqE8",
+    "source_sha256": "cfca170c13b5f2da07ea86a3db771c73c84b7fafd26337b3dd3ac7367fff679d",
+    "target_digest": "58626b7ad067c5d1ee0270688e1783d72842a2b08b6263ca6415ee0e5d298b6d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John W. Layman"
+    ],
+    "locator": "OEIS A196226, first paragraph of the Comments section. The sequence name defines A196226 and the link description in the cited paragraph defines A161344.",
+    "path": "README.md",
+    "prior_credit": "John W. Layman proposed the sequence comparison. In a later comment, R. J. Mathar listed 690 among the terms of A196226.",
+    "revision": "2178be81747deecd3cc7b55369f092cd56e76d2a",
+    "sha256": "cfca170c13b5f2da07ea86a3db771c73c84b7fafd26337b3dd3ac7367fff679d"
+  },
+  "source_digest": "cfca170c13b5f2da07ea86a3db771c73c84b7fafd26337b3dd3ac7367fff679d",
+  "sources": {
+    "README.md": {
+      "sha256": "cfca170c13b5f2da07ea86a3db771c73c84b7fafd26337b3dd3ac7367fff679d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ((2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2) ↔\n      (6 < m ∧ 2 ∣ m ∧ 4 ≤ m ∧\n        ∀ d : ℕ, 0 < d → d ∣ m → d ^ 2 ≤ m → d ≤ 2))\n",
+    "state": "preparing",
+    "target_digest": "58626b7ad067c5d1ee0270688e1783d72842a2b08b6263ca6415ee0e5d298b6d"
+  },
+  "target_id": "proposition"
+}
