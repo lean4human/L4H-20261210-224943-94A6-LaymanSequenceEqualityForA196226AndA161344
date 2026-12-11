@@ -24,6 +24,30 @@
           "value": "该猜想把因数和的余数条件与不超过平方根的最大正因数联系起来，询问后者定义的数列删去前两项后，是否与前者定义的数列完全相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The square-root bound is inclusive. The only A161344 members at most six are four and six, and the strict cutoff excludes them both.",
+        "correspondence": {
+          "conclusion": "The original conjecture is equality at every index with a shift of two on A161344. The biconditional keeps both membership implications.",
+          "correspondence": "An integral residue forces evenness for the exact half. The square-root clause makes two eligible and bounds every eligible divisor by two. Equality of the increasing enumerations is equivalent to equality of their ranges.",
+          "definitions": "A196226 uses the least nonnegative residue of the positive-divisor sum and the exact half. A161344 uses the largest positive divisor at most the square root.",
+          "hypotheses": "Both enumerations are increasing and indexed from one. The formalization tests every positive natural number and applies the cutoff to A161344 membership.",
+          "reviewer": "site-review-85aFxu3SNMMzts_JRsIRqXcCN82YrJVEXiwftk_cqE8",
+          "scope": "The review covers the separate A161344 comparison in the first Comments paragraph, including its linked divisor definition and the precise deletion of two terms.",
+          "source_statement": "The first Comments paragraph of OEIS A196226 says that the sequence appears identical to A161344 after the first two terms of the latter are omitted."
+        },
+        "dependencies": "The proposition imports Mathlib for the arithmetic function and natural-number operations. The source correspondence uses the two definitions and increasing enumeration.",
+        "domains": "The indices and candidate inputs are positive integers. The maximum condition checks each positive natural divisor satisfying the square-root bound.",
+        "evidence": {
+          "audit_sha256": "4dc70a7d343b7a1001d5c45effef9801a51a7ce2e8b2dd2138ec9d3745ccd1d9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "03e9b0759264b156033e67789c0e299f9a10b6bc90bf6c3db29bd5e2395edb4e"
+        },
+        "nonvacuity": "For any prime greater than three, twice the prime belongs to both ranges. The divisor sum gives residue three plus the prime, and the largest divisor at most the square root is two.",
+        "preparer": "site-publication-2178be81747deecd3cc7b55369f092cd56e76d2a",
+        "reviewer": "site-review-85aFxu3SNMMzts_JRsIRqXcCN82YrJVEXiwftk_cqE8",
+        "source_sha256": "cfca170c13b5f2da07ea86a3db771c73c84b7fafd26337b3dd3ac7367fff679d",
+        "target_digest": "58626b7ad067c5d1ee0270688e1783d72842a2b08b6263ca6415ee0e5d298b6d"
+      },
       "source": {
         "authors": [
           "John W. Layman"
@@ -34,7 +58,7 @@
         "revision": "2178be81747deecd3cc7b55369f092cd56e76d2a",
         "sha256": "cfca170c13b5f2da07ea86a3db771c73c84b7fafd26337b3dd3ac7367fff679d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58626b7ad067c5d1ee0270688e1783d72842a2b08b6263ca6415ee0e5d298b6d"
     }
   }
